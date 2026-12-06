@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.0"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -13,7 +13,7 @@ def _():
 
 @app.cell
 def _(mo):
-    # https://claude.ai/code/session_01UKPx4PhmMbk1saWW2Rvzkk
+    # chat_images/first.png
     import anywidget, traitlets
 
     class Clickable(anywidget.AnyWidget):
@@ -53,7 +53,7 @@ def _(mo):
     # data folders are relative to this notebook, not to where marimo was launched
     root = mo.notebook_dir() or Path('.')
 
-    # https://claude.ai/code/session_01F7LZyQp7Dv7GgNpcerp6aS
+    # chat_images/second.png
     def get_data(from_folder):
         data = {}
         for file in (root / from_folder).rglob('*.csv'):
@@ -65,7 +65,7 @@ def _(mo):
 
 
 @app.function
-# https://claude.ai/code/session_011oP4T7nB5aq5sgZ9XxvDvf
+# chat_images/third.png
 def assert_data(from_folder, data):
     expected = {'disciplinas', 'disponibilidade_excecoes', 'salas', 'turmas'}
     # bonus: teacher preferences are optional
@@ -134,7 +134,7 @@ def _():
         grade: str
         room: str = None
 
-    # https://claude.ai/code/session_01LGQikCyDfhpbSp5UqZvVCw
+    # chat_images/fourth.png
     class Timetable:
         css = """
             .timetables {
@@ -465,7 +465,14 @@ def _(build_model, count_holes, generate_timetable, get_data, mo, w):
 
 
 @app.cell(hide_code=True)
-def _(count_changes, generate_timetable, get_data, h0, mo, regenerate_timetable):
+def _(
+    count_changes,
+    generate_timetable,
+    get_data,
+    h0,
+    mo,
+    regenerate_timetable,
+):
     data_v2 = get_data('./dados_v2/')
     assert_data('./dados_v2/', data_v2)
     h1 = regenerate_timetable(h0, data_v2)
